@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: fierce-aditi-dc82ff1f5f-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-southeast-1-backstractelb-1b3592-coll-0ab7ba20b12c4481a1462027cdd7fccf/ # e.g. /infallible-naveen-... fierce-aditi-dc82ff1f5f/
+  scaleTargetRef:
+    name: fierce-aditi-dc82ff1f5f-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: fierce-aditi-dc82ff1f5f-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
